@@ -1,0 +1,9 @@
+{
+  "name": "GuardianSync",
+  "description": "Comprehensive parental control suite featuring live GPS tracking, remote camera/mic access, screen monitoring, and real-time notification syncing.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
