@@ -43,6 +43,12 @@ async function startServer() {
             }
           }
           console.log(`Device registered: ${currentDeviceId} (${data.role})`);
+          return;
+        }
+
+        if (data.type === "ping") {
+          ws.send(JSON.stringify({ type: 'pong' }));
+          return;
         }
 
         if (data.type === "pair_request") {

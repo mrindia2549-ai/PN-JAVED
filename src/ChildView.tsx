@@ -209,6 +209,11 @@ export default function ChildView({ deviceId, onBack }: { deviceId: string; onBa
 
   return (
     <div className="h-screen bg-black text-white flex flex-col overflow-hidden font-sans">
+      {!isConnected && (
+        <div className="fixed top-0 left-0 w-full bg-red-600 text-white text-[10px] font-bold py-1 text-center z-[100] animate-pulse">
+          CONNECTION LOST - RECONNECTING...
+        </div>
+      )}
       <AnimatePresence mode="wait">
         {!isPaired ? (
           <motion.div 

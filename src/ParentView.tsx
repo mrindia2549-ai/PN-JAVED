@@ -142,6 +142,24 @@ export default function ParentView({ deviceId, onBack }: { deviceId: string; onB
 
       {/* Main Content */}
       <main className="ml-20 md:ml-64 p-8">
+        {!isConnected && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 bg-red-500/10 border border-red-500/20 p-4 rounded-2xl flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3 text-red-500">
+              <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span className="font-bold text-sm">Connection Lost. Attempting to reconnect...</span>
+            </div>
+            <button 
+              onClick={() => window.location.reload()}
+              className="text-xs font-bold uppercase tracking-widest text-red-500 hover:underline"
+            >
+              Reload Page
+            </button>
+          </motion.div>
+        )}
         <header className="flex justify-between items-center mb-10">
           <div className="flex items-center gap-4">
             <img 
